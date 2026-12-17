@@ -21,3 +21,7 @@ addons/ai_assistant_hub/quick_prompts/*.tres
 # Patch ignores
 *.patch
 godot-ai-assistant-hub-llamacpp-provider.patch
+
+# OS Specific files
+.DS_Store
+Thumbs.db

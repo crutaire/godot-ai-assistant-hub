@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="LLMProviderResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/ai_assistant_hub/llm_providers/llm_provider_resource.gd" id="1_omlx"]
+
+[resource]
+script = ExtResource("1_omlx")
+api_id = "omlx_api"
+name = "oMLX"
+description = "Run local MLX models through oMLX on Apple Silicon. Supports chat, tools, thinking controls, context usage, Quick Prompts, custom URLs, and the required oMLX API key."
+reasoning_levels = Array[String](["Default | Use the model's own default thinking behavior", "Off | Disable thinking for supported models", "Low | Use low reasoning effort", "High | Use high reasoning effort", "XHigh | Use the highest reasoning effort supported by the model"])
+supports_context_size_override = false
+requires_key = true
+get_key_url = ""
+fix_url = ""
+default_url = "http://127.0.0.1:8000"
+models_url_postfix = "/v1/models"
+chat_url_postfix = "/v1/chat/completions"
+max_context_url_postfix = "/v1/models/status"
+capabilities_url_postfix = "/v1/models/status"
+system_role_name = "system"
+user_role_name = "user"
+assistant_role_name = "assistant"
+tool_role_name = "tool"
+tool_payload_template = "{
+	\"type\": \"function\",
+	\"function\": {
+		\"name\": \"{<:NAME:>}\",
+		\"description\": \"{<:DESC:>}\",
+		\"parameters\": {
+			\"type\": \"object\",
+			\"properties\": {
+				{<:PARAM:>}
+			},
+		\"required\": {<:REQP:>}
+		}
+	}
+}"
+tool_param_payload_template = "\"{<:NAME:>}\": {
+	\"enum\": {<:ENUM:>},
+	\"type\": \"{<:TYPE:>}\",
+	\"description\": \"{<:DESC:>}\"
+}"
+tool_param_type_int = "integer"
+tool_param_type_float = "number"
+tool_param_type_boolean = "boolean"
+tool_param_type_string = "string"
+tool_param_type_array = "array"
